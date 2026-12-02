@@ -2,7 +2,6 @@ import os
 import time
 import base64
 import streamlit as st
-import streamlit.components.v1 as components
 import pandas as pd
 import numpy as np
 from sklearn.preprocessing import StandardScaler
@@ -215,8 +214,6 @@ def render_loading_overlay_html(
 
 def render_smartphone_image_html(model: str, brand: str, width: int = 75, height: int = 95):
     img_url = get_phone_image_url(model, brand)
-    brand_key = str(brand).strip().lower()
-    fb_url = BRAND_PHONE_IMAGES.get(brand_key, DEFAULT_PHONE_IMAGE)
     return f"""<div style="
         width: {width}px; height: {height}px; flex-shrink: 0;
         background: #FFFFFF;
@@ -228,7 +225,7 @@ def render_smartphone_image_html(model: str, brand: str, width: int = 75, height
     ">
         <img src="{img_url}" alt="{model}" loading="lazy" style="
             max-width: 100%; max-height: 100%; object-fit: contain;
-        " onerror="this.onerror=null; this.src='{fb_url}';" />
+        " />
     </div>"""
 
 fav_file = os.path.join(ASSETS_DIR, "favicon.png")
@@ -252,6 +249,7 @@ st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Text:wght@400;500;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&family=Playfair+Display:ital,wght@0,700;1,700&family=Great+Vibes&family=Quicksand:wght@700&family=Bebas+Neue&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20,500,0,0');
 
 .hero-phone-word {
@@ -1361,7 +1359,7 @@ div[class*="st-key-budget_card_wrap_"]:hover .budget-cta-pill {
     box-shadow: 0 4px 12px rgba(26, 115, 232, 0.28) !important;
 }
 
-/* 5-card Usage Type Cards (Beranda) - Clickable Dock Cards */
+/* 5-card Usage Type Cards (Beranda) - Framer Motion Spring Hover Cards */
 div[class*="st-key-usage_card_wrap_"] {
     position: relative !important;
     height: 160px !important;
@@ -1372,13 +1370,31 @@ div[class*="st-key-usage_card_wrap_"] {
     box-shadow: 0 4px 18px rgba(15, 23, 42, 0.07) !important;
     margin-bottom: 0.75rem !important;
     cursor: pointer !important;
-    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.22s ease !important;
+    will-change: transform, box-shadow !important;
+    animation: fmPopIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) backwards !important;
+    transition:
+        transform 0.44s cubic-bezier(0.22, 1.4, 0.36, 1),
+        box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.28s ease !important;
 }
+div.st-key-usage_card_wrap_0 { animation-delay: 0.03s !important; }
+div.st-key-usage_card_wrap_1 { animation-delay: 0.09s !important; }
+div.st-key-usage_card_wrap_2 { animation-delay: 0.15s !important; }
+div.st-key-usage_card_wrap_3 { animation-delay: 0.21s !important; }
+div.st-key-usage_card_wrap_4 { animation-delay: 0.27s !important; }
 
 div[class*="st-key-usage_card_wrap_"]:hover {
-    transform: translateY(-4px) scale(1.018) !important;
-    border-color: rgba(26, 115, 232, 0.45) !important;
-    box-shadow: 0 16px 36px -4px rgba(26, 115, 232, 0.20), 0 4px 12px rgba(15, 23, 42, 0.06) !important;
+    transform: translateY(-8px) scale(1.024) !important;
+    border-color: rgba(26, 115, 232, 0.52) !important;
+    box-shadow:
+        0 22px 44px -8px rgba(26, 115, 232, 0.24),
+        0 8px 18px -4px rgba(15, 23, 42, 0.08),
+        0 0 0 1px rgba(26, 115, 232, 0.12) !important;
+}
+
+div[class*="st-key-usage_card_wrap_"]:active {
+    transform: translateY(-2px) scale(0.982) !important;
+    transition-duration: 0.12s !important;
 }
 
 div[class*="st-key-usage_card_wrap_"] > div[data-testid="stVerticalBlock"] {
@@ -1396,12 +1412,79 @@ div[class*="st-key-usage_card_wrap_"] div[data-testid="stMarkdownContainer"] {
     user-select: none !important;
 }
 
+div[class*="st-key-usage_card_wrap_"] img.fm-usage-img,
 div[class*="st-key-usage_card_wrap_"] img {
-    transition: transform 0.45s cubic-bezier(0.2, 0, 0, 1) !important;
+    transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), filter 0.38s ease !important;
+    will-change: transform !important;
 }
 
+div[class*="st-key-usage_card_wrap_"]:hover img.fm-usage-img,
 div[class*="st-key-usage_card_wrap_"]:hover img {
-    transform: scale(1.06) !important;
+    transform: scale(1.10) translateX(-4px) !important;
+    filter: saturate(1.12) contrast(1.03) !important;
+}
+
+div[class*="st-key-usage_card_wrap_"] .fm-usage-sheen {
+    position: absolute;
+    top: -20%;
+    left: 0;
+    width: 45%;
+    height: 140%;
+    background: linear-gradient(105deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.52) 50%, rgba(255,255,255,0) 100%);
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+    z-index: 4;
+    pointer-events: none;
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+div[class*="st-key-usage_card_wrap_"]:hover .fm-usage-sheen {
+    transform: translateX(320%) skewX(-18deg);
+    opacity: 1;
+}
+
+div[class*="st-key-usage_card_wrap_"] .fm-usage-bar {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 0%;
+    border-radius: 0 999px 999px 0;
+    background: linear-gradient(180deg, #1A73E8 0%, #60A5FA 100%);
+    opacity: 0;
+    z-index: 5;
+    transition: height 0.38s cubic-bezier(0.22, 1.4, 0.36, 1), opacity 0.25s ease;
+}
+
+div[class*="st-key-usage_card_wrap_"]:hover .fm-usage-bar {
+    height: 58%;
+    opacity: 1;
+}
+
+div[class*="st-key-usage_card_wrap_"] .fm-usage-text {
+    transition: transform 0.4s cubic-bezier(0.22, 1.4, 0.36, 1);
+    will-change: transform;
+}
+
+div[class*="st-key-usage_card_wrap_"]:hover .fm-usage-text {
+    transform: translateX(6px);
+}
+
+div[class*="st-key-usage_card_wrap_"] .fm-usage-title {
+    transition: color 0.26s ease, transform 0.36s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+div[class*="st-key-usage_card_wrap_"]:hover .fm-usage-title {
+    color: #1A73E8 !important;
+}
+
+div[class*="st-key-usage_card_wrap_"] .fm-usage-desc {
+    transition: color 0.26s ease;
+}
+
+div[class*="st-key-usage_card_wrap_"]:hover .fm-usage-desc {
+    color: #475569 !important;
 }
 
 /* Pull the button's wrapper container to the top-left (0,0) and stretch across 100% of the card */
@@ -1838,7 +1921,6 @@ div.st-key-top_glass_dock [data-testid="stMarkdownContainer"] p {
 .fm-d4 { animation-delay: 0.20s !important; }
 .fm-d5 { animation-delay: 0.25s !important; }
 .fm-glow { animation: fmGlowPulse 2.8s ease-in-out infinite; }
-*/
 </style>
 
 """, unsafe_allow_html=True)
@@ -1936,6 +2018,33 @@ def get_criteria_weights():
 
 WEIGHTS_DICT = get_criteria_weights()
 
+USAGE_SCENARIO_WEIGHTS = {
+    0: {"clock_speed_ghz": 0.28, "ram_gb": 0.22, "storage_gb": 0.15, "battery_mah": 0.15, "charging_watt": 0.10, "price_idr": 0.05, "rear_camera_main_mp": 0.05},
+    1: {"rear_camera_main_mp": 0.35, "storage_gb": 0.20, "ram_gb": 0.15, "clock_speed_ghz": 0.12, "battery_mah": 0.08, "price_idr": 0.05, "charging_watt": 0.05},
+    2: {"ram_gb": 0.25, "storage_gb": 0.20, "clock_speed_ghz": 0.20, "battery_mah": 0.15, "charging_watt": 0.10, "price_idr": 0.05, "rear_camera_main_mp": 0.05},
+    3: {"battery_mah": 0.30, "price_idr": 0.20, "ram_gb": 0.15, "clock_speed_ghz": 0.15, "charging_watt": 0.10, "storage_gb": 0.05, "rear_camera_main_mp": 0.05},
+    4: {"price_idr": 0.38, "battery_mah": 0.20, "ram_gb": 0.15, "clock_speed_ghz": 0.12, "storage_gb": 0.05, "charging_watt": 0.05, "rear_camera_main_mp": 0.05},
+}
+
+def build_user_weights(usage_idx: int, priorities: dict = None) -> dict:
+    """Bangun bobot kriteria ternormalisasi dari skenario penggunaan dan prioritas spesifikasi."""
+    w = dict(USAGE_SCENARIO_WEIGHTS.get(usage_idx, WEIGHTS_DICT))
+    if priorities:
+        if priorities.get("cpu"):
+            w["clock_speed_ghz"] = w.get("clock_speed_ghz", 0.1) * 1.4
+        if priorities.get("camera"):
+            w["rear_camera_main_mp"] = w.get("rear_camera_main_mp", 0.1) * 1.4
+        if priorities.get("ram_storage"):
+            w["ram_gb"] = w.get("ram_gb", 0.1) * 1.35
+            w["storage_gb"] = w.get("storage_gb", 0.1) * 1.35
+        if priorities.get("battery"):
+            w["battery_mah"] = w.get("battery_mah", 0.1) * 1.35
+            w["charging_watt"] = w.get("charging_watt", 0.1) * 1.35
+        if priorities.get("price"):
+            w["price_idr"] = w.get("price_idr", 0.1) * 1.4
+    total = sum(w.values())
+    return {k: (v / total) for k, v in w.items()} if total > 0 else dict(WEIGHTS_DICT)
+
 def calculate_topsis(data_subset, weights):
     df_calc = data_subset.copy().reset_index(drop=True)
     if len(df_calc) == 0:
@@ -1948,7 +2057,10 @@ def calculate_topsis(data_subset, weights):
     for col in FEATURES:
         df_calc[f"norm_{col}"] = R[col].values
 
-    w_series = pd.Series(weights)
+    w_series = pd.Series({col: float(weights.get(col, 0.0)) for col in FEATURES})
+    total_w = w_series.sum()
+    if total_w > 0:
+        w_series = w_series / total_w
     V = R.mul(w_series, axis=1)
 
     ideal_pos = {}
@@ -2027,6 +2139,19 @@ if "app_lang" not in st.session_state:
 
 def tr(id_txt: str, en_txt: str) -> str:
     return en_txt if st.session_state.get("app_lang", "ID") == "EN" else id_txt
+
+def _reset_search_preferences():
+    """Reset form preferensi pencarian dengan aman sebelum rerun."""
+    st.session_state.budget_choice = 2
+    st.session_state.usage_choice = 0
+    st.session_state.pop("radio_budget_input", None)
+    st.session_state.pop("radio_usage_input", None)
+    for cb_k in ("cb_p1", "cb_p2", "cb_p3", "cb_p4", "cb_p5", "cb_p6"):
+        st.session_state.pop(cb_k, None)
+
+def _clear_results_search():
+    """Kosongkan kata kunci pencarian di halaman Hasil Rekomendasi."""
+    st.session_state["search_phone_input"] = ""
 
 def navigate(page_name, phone_model=None):
     prev_idx = PAGE_ORDER.get(st.session_state.nav_page, 0)
@@ -2184,7 +2309,7 @@ with st.container(key=view_key):
 
         _, c_cta1, c_cta2, _ = st.columns([2.2, 2.8, 2.8, 2.2], gap="small")
         with c_cta1:
-            if st.button(tr("Mulai Rekomendasi", "Start Recommendation"), icon=":material/auto_awesome:", type="primary", use_container_width=True, key="btn_hero_cta"):
+            if st.button(tr("Mulai Rekomendasi", "Start Recommendation"), icon=":material/rocket_launch:", type="primary", use_container_width=True, key="btn_hero_cta"):
                 navigate("Cari Rekomendasi")
         with c_cta2:
             if st.button(tr("Jelajahi Katalog", "Browse Catalog"), icon=":material/grid_view:", type="secondary", use_container_width=True, key="btn_hero_secondary"):
@@ -2264,29 +2389,26 @@ with st.container(key=view_key):
         uc_row2 = st.columns(2, gap="medium")
         for uc_idx, (uc_full, uc_short, uc_brand, uc_desc, uc_val, uc_img, uc_icon, uc_bg, uc_fg) in enumerate(usage_cards_home):
             col_ctx = uc_row1[uc_idx] if uc_idx < 3 else uc_row2[uc_idx - 3]
+            title_font_css = "font-family:'Great Vibes',cursive;font-size:1.82rem;font-weight:400;letter-spacing:0.01em;"
             with col_ctx:
                 with st.container(key=f"usage_card_wrap_{uc_idx}"):
                     st.markdown(f"""
 <div style="position:relative;height:160px;width:100%;overflow:hidden;border-radius:16px;">
-<img src="{uc_img}" alt="{uc_short}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center right;" />
+<img class="fm-usage-img" src="{uc_img}" alt="{uc_short}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center right;" />
 <div style="position:absolute;inset:0;background:linear-gradient(90deg, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.88) 46%, rgba(255,255,255,0.3) 76%, rgba(255,255,255,0.04) 100%);"></div>
-<div style="position:absolute;top:24px;left:20px;z-index:3;max-width:64%;">
-<div style="font-family:'Space Grotesk','Google Sans',sans-serif;font-size:1.35rem;font-weight:700;color:#1E293B;letter-spacing:-0.02em;line-height:1.2;">{uc_short}</div>
-<div style="font-size:0.78rem;color:#64748B;line-height:1.45;margin-top:8px;">{uc_desc}</div>
+<div class="fm-usage-sheen"></div>
+<div class="fm-usage-bar"></div>
+<div class="fm-usage-text" style="position:absolute;top:22px;left:20px;z-index:3;max-width:64%;">
+<div class="fm-usage-title" style="{title_font_css}color:#1E293B;line-height:1.18;">{uc_short}</div>
+<div class="fm-usage-desc" style="font-size:0.78rem;color:#64748B;line-height:1.45;margin-top:8px;">{uc_desc}</div>
 </div>
 </div>
 """, unsafe_allow_html=True)
-                    if st.button(f"Pilih {uc_short}", key=f"quick_usage_{uc_idx}", use_container_width=True):
+                    if st.button(tr(f"Pilih {uc_short}", f"Select {uc_short}"), key=f"quick_usage_{uc_idx}", use_container_width=True):
                         st.session_state.usage_choice = uc_val
                         st.session_state.pop("radio_usage_input", None)
-                        category_weights = {
-                            0: {"clock_speed_ghz": 0.28, "ram_gb": 0.22, "storage_gb": 0.15, "battery_mah": 0.15, "charging_watt": 0.10, "price_idr": 0.05, "rear_camera_main_mp": 0.05},
-                            1: {"rear_camera_main_mp": 0.35, "storage_gb": 0.20, "ram_gb": 0.15, "clock_speed_ghz": 0.12, "battery_mah": 0.08, "price_idr": 0.05, "charging_watt": 0.05},
-                            2: {"ram_gb": 0.25, "storage_gb": 0.20, "clock_speed_ghz": 0.20, "battery_mah": 0.15, "charging_watt": 0.10, "price_idr": 0.05, "rear_camera_main_mp": 0.05},
-                            3: {"battery_mah": 0.30, "price_idr": 0.20, "ram_gb": 0.15, "clock_speed_ghz": 0.15, "charging_watt": 0.10, "storage_gb": 0.05, "rear_camera_main_mp": 0.05},
-                            4: {"price_idr": 0.38, "battery_mah": 0.20, "ram_gb": 0.15, "clock_speed_ghz": 0.12, "storage_gb": 0.05, "charging_watt": 0.05, "rear_camera_main_mp": 0.05},
-                        }
-                        w = category_weights.get(uc_val, WEIGHTS_DICT)
+                        st.session_state.pop("search_notice", None)
+                        w = build_user_weights(uc_val)
                         st.session_state.topsis_data = calculate_topsis(DF_SMARTPHONES, w)
                         st.session_state.show_results_loader = True
                         navigate("Hasil Rekomendasi")
@@ -2394,19 +2516,19 @@ with st.container(key=view_key):
 """, unsafe_allow_html=True)
 
         rank_themes = [
-            ("#1 Utama", "#F9AB00", "#FEF7E0", "#B06000"),
-            ("#2 Alternatif", "#1A73E8", "#E8F0FE", "#1967D2"),
-            ("#3 Alternatif", "#34A853", "#E6F4EA", "#137333"),
+            (tr("#1 Utama", "#1 Top Pick"), "#F9AB00", "#FEF7E0", "#B06000"),
+            (tr("#2 Alternatif", "#2 Runner-up"), "#1A73E8", "#E8F0FE", "#1967D2"),
+            (tr("#3 Alternatif", "#3 Alternative"), "#34A853", "#E6F4EA", "#137333"),
         ]
         top3_pairs = [(p.get("model", ""), p.get("smartphone_brand", "")) for p in top3_home]
         if any((str(m), str(b)) not in _IMG_MEMORY_CACHE for (m, b) in top3_pairs):
             global_load_box.markdown(
                 render_loading_overlay_html(
-                    title="Memuat Perangkat Unggulan",
+                    title=tr("Memuat Perangkat Unggulan", "Loading Top Devices"),
                     steps=(
-                        "Menyiapkan data perangkat teratas...",
-                        "Mengambil gambar smartphone resmi...",
-                        "Menampilkan pratinjau Beranda...",
+                        tr("Menyiapkan data perangkat teratas...", "Preparing top device data..."),
+                        tr("Mengambil gambar smartphone resmi...", "Fetching official smartphone images..."),
+                        tr("Menampilkan pratinjau Beranda...", "Rendering Home preview..."),
                     ),
                 ),
                 unsafe_allow_html=True,
@@ -2432,10 +2554,10 @@ with st.container(key=view_key):
 <div class="calm-card" style="padding:1rem 1.05rem;">
 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">
 <span style="font-size:0.72rem;font-weight:700;background:{tint_bg};color:{tint_fg};padding:0.22rem 0.65rem;border-radius:999px;border:1px solid rgba(0,0,0,0.04);">{badge_lbl}</span>
-<span style="font-size:0.74rem;font-weight:600;color:#5F6368;">Skor {score_pct:.1f}%</span>
+<span style="font-size:0.74rem;font-weight:600;color:#5F6368;">{tr("Skor", "Score")} {score_pct:.1f}%</span>
 </div>
 <div style="height:142px;border-radius:14px;background:radial-gradient(circle at center,#FFFFFF 0%,#F8FAFC 100%);border:1px solid #F1F5F9;display:flex;align-items:center;justify-content:center;padding:0.75rem;margin-bottom:0.8rem;">
-<img src="{img_url}" alt="{phone_row['model']}" loading="lazy" style="max-height:118px;max-width:100%;object-fit:contain;" onerror="this.onerror=null;this.src='{fb_url}';" />
+<img src="{img_url}" alt="{phone_row['model']}" loading="lazy" style="max-height:118px;max-width:100%;object-fit:contain;" />
 </div>
 <div style="font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:#5F6368;">{brand_title}</div>
 <div style="font-size:0.95rem;font-weight:700;color:#202124;line-height:1.3;min-height:2.45rem;margin:0.15rem 0 0.3rem 0;">{phone_row['model']}</div>
@@ -2495,7 +2617,7 @@ with st.container(key=view_key):
                 f'{logo_html}'
                 f'<div style="min-width:0;">'
                 f'<div style="font-size:0.86rem;font-weight:700;color:#202124;line-height:1.2;">{b_name}</div>'
-                f'<div style="font-size:0.72rem;color:#5F6368;">{cnt} model</div>'
+                f'<div style="font-size:0.72rem;color:#5F6368;">{cnt} {tr("model", "models")}</div>'
                 f'</div>'
                 f'</div>'
             )
@@ -2617,11 +2739,20 @@ with st.container(key=view_key):
         search_c1, search_c2 = st.columns([8.2, 3.8], gap="medium")
         with search_c1:
             q_search = st.text_input(tr("Cari model smartphone:", "Search smartphone model:"), placeholder=tr("Pencarian model atau spesifikasi (contoh: Galaxy S24, iPhone 15, Reno, Poco F6...)", "Search model or specs (e.g., Galaxy S24, iPhone 15, Reno, Poco F6...)"), key="catalog_phone_search", label_visibility="collapsed")
+
+        q_clean = q_search.strip()
+        if st.session_state.get("_last_catalog_search", "") != q_clean:
+            st.session_state._last_catalog_search = q_clean
+            st.session_state.catalog_page_num = 1
+
+        if q_clean:
+            df_filtered = df_filtered[
+                df_filtered["model"].str.contains(q_clean, case=False, na=False, regex=False)
+                | df_filtered["smartphone_brand"].str.contains(q_clean, case=False, na=False, regex=False)
+            ]
+
         with search_c2:
             st.markdown(f"<div style='font-size:0.86rem;font-weight:700;color:#1A73E8;padding-top:0.45rem;text-align:right;'>{tr(f'Menampilkan {len(df_filtered)} perangkat', f'Showing {len(df_filtered)} devices')}</div>", unsafe_allow_html=True)
-
-        if q_search:
-            df_filtered = df_filtered[df_filtered["model"].str.contains(q_search, case=False, na=False) | df_filtered["smartphone_brand"].str.contains(q_search, case=False, na=False)]
 
         st.markdown("<div style='margin-bottom: 0.65rem;'></div>", unsafe_allow_html=True)
 
@@ -2642,11 +2773,11 @@ with st.container(key=view_key):
             if any((str(m), str(b)) not in _IMG_MEMORY_CACHE for (m, b) in cat_pairs):
                 global_load_box.markdown(
                     render_loading_overlay_html(
-                        title="Memuat Daftar Smartphone",
+                        title=tr("Memuat Daftar Smartphone", "Loading Smartphone Catalog"),
                         steps=(
-                            "Menyiapkan spesifikasi perangkat...",
-                            "Mengunduh gambar perangkat smartphone...",
-                            "Menyusun tampilan katalog...",
+                            tr("Menyiapkan spesifikasi perangkat...", "Preparing device specifications..."),
+                            tr("Mengunduh gambar perangkat smartphone...", "Fetching smartphone images..."),
+                            tr("Menyusun tampilan katalog...", "Building catalog view..."),
                         ),
                     ),
                     unsafe_allow_html=True,
@@ -2669,6 +2800,7 @@ with st.container(key=view_key):
                 p_bat = f"{int(phone.get('battery_mah', 0)):,} mAh"
                 p_cam = f"{int(phone.get('rear_camera_main_mp', 0))} MP"
                 fb_img = BRAND_PHONE_IMAGES.get(b_raw.lower(), DEFAULT_PHONE_IMAGE)
+                card_img = get_phone_image_url(p_model, b_raw)
                 card_brand_logo = get_brand_logo_svg(b_raw)
                 brand_badge_html = f'<div style="height:15px;display:flex;align-items:center;margin-bottom:0.25rem;">{card_brand_logo}</div>' if card_brand_logo else f'<div style="font-size:0.68rem;font-weight:700;color:#1A73E8;text-transform:uppercase;letter-spacing:0.04em;">{b_name}</div>'
 
@@ -2677,7 +2809,7 @@ with st.container(key=view_key):
 <div class="calm-card" style="padding:0.95rem;margin-bottom:0.95rem;height:100%;display:flex;flex-direction:column;justify-content:space-between;">
 <div>
 <div style="height:125px;border-radius:12px;background:#F8FAFC;border:1px solid #F1F5F9;display:flex;align-items:center;justify-content:center;padding:0.5rem;margin-bottom:0.65rem;">
-<img src="{fb_img}" alt="{p_model}" style="max-height:105px;max-width:100%;object-fit:contain;" />
+<img src="{card_img}" alt="{p_model}" loading="lazy" style="max-height:105px;max-width:100%;object-fit:contain;" />
 </div>
 {brand_badge_html}
 <div style="font-size:0.9rem;font-weight:700;color:#1E293B;line-height:1.25;margin:0.15rem 0 0.35rem 0;min-height:2.25rem;">{p_model}</div>
@@ -2692,7 +2824,7 @@ with st.container(key=view_key):
 </div>
 </div>
 """, unsafe_allow_html=True)
-                    if st.button("Detail", key=f"btn_cat_det_pg_{p_idx}", use_container_width=True, type="secondary"):
+                    if st.button(tr("Lihat Detail", "View Details"), key=f"btn_cat_det_pg_{p_idx}", use_container_width=True, type="secondary"):
                         navigate("Detail", phone_model=p_model)
 
             # Pagination bar if more than 1 page
@@ -2700,22 +2832,58 @@ with st.container(key=view_key):
                 st.markdown("<div style='margin: 1rem 0 0.5rem 0;'></div>", unsafe_allow_html=True)
                 p_c1, p_c2, p_c3 = st.columns([2, 6, 2])
                 with p_c1:
-                    if st.button("← Sebelumnya", key="btn_pg_prev", disabled=(curr_page <= 1), use_container_width=True):
+                    if st.button(tr("← Sebelumnya", "← Previous"), key="btn_pg_prev", disabled=(curr_page <= 1), use_container_width=True):
                         st.session_state.catalog_page_num = max(1, curr_page - 1)
                         st.rerun()
                 with p_c2:
-                    st.markdown(f"<div style='text-align:center;font-size:0.85rem;color:#5F6368;padding-top:0.5rem;'>Halaman {curr_page} dari {total_pages} ({total_items} smartphone)</div>", unsafe_allow_html=True)
+                    st.markdown(f"<div style='text-align:center;font-size:0.85rem;color:#5F6368;padding-top:0.5rem;'>{tr(f'Halaman {curr_page} dari {total_pages} ({total_items} smartphone)', f'Page {curr_page} of {total_pages} ({total_items} smartphones)')}</div>", unsafe_allow_html=True)
                 with p_c3:
-                    if st.button("Berikutnya →", key="btn_pg_next", disabled=(curr_page >= total_pages), use_container_width=True):
+                    if st.button(tr("Berikutnya →", "Next →"), key="btn_pg_next", disabled=(curr_page >= total_pages), use_container_width=True):
                         st.session_state.catalog_page_num = min(total_pages, curr_page + 1)
                         st.rerun()
         else:
-            st.info("Tidak ditemukan perangkat yang memenuhi kriteria filter atau kata kunci pencarian yang dimasukkan.")
+            st.info(tr("Tidak ditemukan perangkat yang memenuhi kriteria filter atau kata kunci pencarian yang dimasukkan.", "No devices matched the selected filter or search keyword."))
 
     # =============================================================================
     # SCREEN 2: CARI REKOMENDASI (FORM)
     # =============================================================================
     elif st.session_state.nav_page == "Cari Rekomendasi":
+        st.markdown("""
+<style>
+div[data-testid="stVerticalBlockBorderWrapper"]:has(div.st-key-radio_budget_input),
+div[data-testid="stVerticalBlockBorderWrapper"]:has(div.st-key-radio_usage_input),
+div[data-testid="stVerticalBlockBorderWrapper"]:has(div.st-key-cb_p1) {
+    background: rgba(255, 255, 255, 0.84) !important;
+    backdrop-filter: blur(14px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.92) !important;
+    border-radius: 22px !important;
+    box-shadow: 0 10px 30px rgba(26, 115, 232, 0.06), 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+    transition: transform 0.32s cubic-bezier(0.22, 1.4, 0.36, 1), box-shadow 0.3s ease !important;
+}
+div[data-testid="stVerticalBlockBorderWrapper"]:has(div.st-key-radio_budget_input):hover,
+div[data-testid="stVerticalBlockBorderWrapper"]:has(div.st-key-radio_usage_input):hover,
+div[data-testid="stVerticalBlockBorderWrapper"]:has(div.st-key-cb_p1):hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 16px 36px rgba(26, 115, 232, 0.10), 0 4px 12px rgba(15, 23, 42, 0.05) !important;
+}
+div.st-key-radio_budget_input div[role="radiogroup"] label,
+div.st-key-radio_usage_input div[role="radiogroup"] label,
+div[class*="st-key-cb_p"] label {
+    border-radius: 14px !important;
+    transition: transform 0.25s cubic-bezier(0.22, 1.4, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+div.st-key-radio_budget_input div[role="radiogroup"] label:hover,
+div.st-key-radio_usage_input div[role="radiogroup"] label:hover {
+    transform: translateX(4px) !important;
+    box-shadow: 0 4px 12px rgba(26, 115, 232, 0.08) !important;
+}
+div[class*="st-key-cb_p"] label:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 12px rgba(26, 115, 232, 0.08) !important;
+}
+</style>
+""", unsafe_allow_html=True)
         st.markdown(f"""
             <div style="margin-bottom: 0.95rem;">
                 <div style="display: inline-flex; align-items: center; gap: 0.4rem; margin-bottom: 0.25rem;">
@@ -2750,22 +2918,25 @@ with st.container(key=view_key):
                 """, unsafe_allow_html=True)
 
                 budget_options = [
-                    tr("Di bawah Rp 2.000.000", "Under Rp 2,000,000"),
-                    "Rp 2.000.000 – Rp 3.000.000",
-                    "Rp 3.000.000 – Rp 5.000.000",
-                    "Rp 5.000.000 – Rp 8.000.000",
-                    tr("Di atas Rp 8.000.000", "Above Rp 8,000,000"),
+                    tr(":material/savings:  Di bawah Rp 2.000.000", ":material/savings:  Under Rp 2,000,000"),
+                    ":material/payments:  Rp 2.000.000 – Rp 3.000.000",
+                    ":material/account_balance_wallet:  Rp 3.000.000 – Rp 5.000.000",
+                    ":material/diamond:  Rp 5.000.000 – Rp 8.000.000",
+                    tr(":material/workspace_premium:  Di atas Rp 8.000.000", ":material/workspace_premium:  Above Rp 8,000,000"),
                 ]
 
-                curr_b_idx = min(max(0, st.session_state.budget_choice), len(budget_options) - 1)
-                sel_budget = st.radio(
+                if not isinstance(st.session_state.get("radio_budget_input"), int):
+                    st.session_state.pop("radio_budget_input", None)
+                curr_b_idx = min(max(0, int(st.session_state.budget_choice)), len(budget_options) - 1)
+                sel_b_idx = st.radio(
                     tr("Pilih Anggaran", "Select Budget"),
-                    options=budget_options,
+                    options=list(range(len(budget_options))),
+                    format_func=lambda idx: budget_options[idx],
                     index=curr_b_idx,
                     label_visibility="collapsed",
                     key="radio_budget_input"
                 )
-                st.session_state.budget_choice = budget_options.index(sel_budget)
+                st.session_state.budget_choice = int(sel_b_idx)
 
         with q_col2:
             with st.container(border=True):
@@ -2787,14 +2958,18 @@ with st.container(key=view_key):
                     tr(":material/savings:  Efisiensi Anggaran & Nilai Ekonomis Optimal", ":material/savings:  Budget Efficiency & Best Value"),
                 ]
 
-                sel_usage = st.radio(
+                if not isinstance(st.session_state.get("radio_usage_input"), int):
+                    st.session_state.pop("radio_usage_input", None)
+                curr_u_idx = min(max(0, int(st.session_state.usage_choice)), len(usage_options) - 1)
+                sel_u_idx = st.radio(
                     tr("Pilih Aktivitas", "Select Activity"),
-                    options=usage_options,
-                    index=st.session_state.usage_choice,
+                    options=list(range(len(usage_options))),
+                    format_func=lambda idx: usage_options[idx],
+                    index=curr_u_idx,
                     label_visibility="collapsed",
                     key="radio_usage_input"
                 )
-                st.session_state.usage_choice = usage_options.index(sel_usage)
+                st.session_state.usage_choice = int(sel_u_idx)
 
         # Question 3: Priority Checkboxes
         with st.container(border=True):
@@ -2822,14 +2997,18 @@ with st.container(key=view_key):
         # Action Buttons
         ab1, ab2 = st.columns([3, 7])
         with ab1:
-            if st.button(tr("Reset Preferensi", "Reset Preferences"), icon=":material/restart_alt:", use_container_width=True, key="btn_reset"):
-                st.session_state.budget_choice = 2
-                st.session_state.usage_choice = 0
-                st.rerun()
+            st.button(
+                tr("Reset Preferensi", "Reset Preferences"),
+                icon=":material/restart_alt:",
+                use_container_width=True,
+                key="btn_reset",
+                on_click=_reset_search_preferences,
+            )
         with ab2:
             if st.button(tr("Hitung Rekomendasi", "Calculate Recommendations"), icon=":material/search:", type="primary", use_container_width=True, key="btn_calc"):
                 df_pool = DF_SMARTPHONES.copy()
                 b_idx = st.session_state.budget_choice
+                u_idx = st.session_state.usage_choice
 
                 if b_idx == 0:
                     df_pool = df_pool[df_pool["price_idr"] < 2000000]
@@ -2842,11 +3021,38 @@ with st.container(key=view_key):
                 elif b_idx == 4:
                     df_pool = df_pool[df_pool["price_idr"] >= 8000000]
 
+                priorities = {
+                    "cpu": st.session_state.get("cb_p1", True),
+                    "camera": st.session_state.get("cb_p2", False),
+                    "ram_storage": st.session_state.get("cb_p3", False),
+                    "battery": st.session_state.get("cb_p4", False),
+                    "price": st.session_state.get("cb_p5", False),
+                    "5g": st.session_state.get("cb_p6", False),
+                }
+
+                notice_msg = None
+                if priorities["5g"] and "has_5g" in df_pool.columns:
+                    df_5g = df_pool[df_pool["has_5g"].astype(bool)]
+                    if len(df_5g) > 0:
+                        df_pool = df_5g
+                    else:
+                        notice_msg = tr(
+                            "Tidak ada perangkat 5G pada rentang anggaran ini; menampilkan seluruh perangkat pada rentang anggaran terpilih.",
+                            "No 5G devices found in this budget range; showing all devices within the selected budget.",
+                        )
+
                 if len(df_pool) == 0:
                     df_pool = DF_SMARTPHONES.copy()
+                    notice_msg = tr(
+                        "Rentang filter tidak menghasilkan kandidat; menampilkan seluruh basis data perangkat.",
+                        "Filter criteria returned no candidates; showing the full device dataset.",
+                    )
 
-                results = calculate_topsis(df_pool, WEIGHTS_DICT)
+                user_weights = build_user_weights(u_idx, priorities)
+                results = calculate_topsis(df_pool, user_weights)
                 st.session_state.topsis_data = results
+                st.session_state.search_notice = notice_msg
+                st.session_state.pop("search_phone_input", None)
                 st.session_state.show_results_loader = True
                 navigate("Hasil Rekomendasi")
 
@@ -2868,12 +3074,15 @@ with st.container(key=view_key):
             </h2>
         """, unsafe_allow_html=True)
 
+        if st.session_state.get("search_notice"):
+            st.info(st.session_state["search_notice"])
+
         # Professional Search Bar with Real-time Filtering
         search_col, stat_col = st.columns([7.5, 2.5])
         with search_col:
             search_query = st.text_input(
-                "Cari Smartphone Rekomendasi",
-                placeholder="Saring hasil berdasarkan model, merek, prosesor, atau kapasitas memori...",
+                tr("Cari Smartphone Rekomendasi", "Search Recommended Smartphones"),
+                placeholder=tr("Saring hasil berdasarkan model, merek, prosesor, atau kapasitas memori...", "Filter results by model, brand, processor, or memory capacity..."),
                 key="search_phone_input",
                 label_visibility="collapsed"
             )
@@ -2895,7 +3104,7 @@ with st.container(key=view_key):
                 st.markdown(f"""
                     <div style="display: flex; justify-content: flex-end; align-items: center; height: 100%; padding-top: 0.2rem;">
                         <span class="gm-chip chip-accent" style="padding: 0.45rem 0.85rem; font-size: 0.8rem; font-weight: 600;">
-                            Ditemukan {len(display_df)} Perangkat
+                            {tr(f"Ditemukan {len(display_df)} Perangkat", f"Found {len(display_df)} Devices")}
                         </span>
                     </div>
                 """, unsafe_allow_html=True)
@@ -2903,7 +3112,7 @@ with st.container(key=view_key):
                 st.markdown(f"""
                     <div style="display: flex; justify-content: flex-end; align-items: center; height: 100%; padding-top: 0.2rem;">
                         <span class="gm-chip chip-neutral" style="padding: 0.45rem 0.85rem; font-size: 0.8rem; font-weight: 600;">
-                            Top {min(10, total_found)} Rekomendasi Optimal
+                            {tr(f"Top {min(10, total_found)} Rekomendasi Optimal", f"Top {min(10, total_found)} Optimal Picks")}
                         </span>
                     </div>
                 """, unsafe_allow_html=True)
@@ -2915,7 +3124,17 @@ with st.container(key=view_key):
         img_pairs = [(r["model"], r["smartphone_brand"]) for _, r in display_df.head(30).iterrows()]
         needs_prefetch = any((str(m), str(b)) not in _IMG_MEMORY_CACHE for (m, b) in img_pairs)
         if show_loader or needs_prefetch:
-            global_load_box.markdown(render_loading_overlay_html(), unsafe_allow_html=True)
+            global_load_box.markdown(
+                render_loading_overlay_html(
+                    title=tr("Memproses Rekomendasi", "Processing Recommendations"),
+                    steps=(
+                        tr("Menganalisis batasan kriteria dan anggaran...", "Analyzing criteria and budget limits..."),
+                        tr("Menghitung matriks keputusan TOPSIS...", "Computing TOPSIS decision matrix..."),
+                        tr("Menyusun pemeringkatan alternatif terbaik...", "Ranking the best smartphone alternatives..."),
+                    ),
+                ),
+                unsafe_allow_html=True,
+            )
             t_start = time.time()
             prefetch_phone_images(img_pairs)
             elapsed = time.time() - t_start
@@ -2928,16 +3147,19 @@ with st.container(key=view_key):
                 <div class="gm-card" style="text-align: center; padding: 2.5rem 1.5rem; margin: 1rem 0;">
                     <div style="font-size: 2.4rem; margin-bottom: 0.5rem;">🔍</div>
                     <div style="font-weight: 700; font-size: 1.15rem; color: #202124; margin-bottom: 0.3rem;">
-                        Tidak Ditemukan Perangkat yang Sesuai
+                        {tr("Tidak Ditemukan Perangkat yang Sesuai", "No Matching Devices Found")}
                     </div>
                     <div style="color: #5F6368; font-size: 0.85rem; max-width: 480px; margin: 0 auto 1rem auto; line-height: 1.5;">
-                        Penelusuran untuk <strong>"{search_query}"</strong> tidak menghasilkan kecocokan pada daftar rekomendasi aktif. Silakan sesuaikan kata kunci atau atur ulang preferensi kriteria.
+                        {tr(f'Penelusuran untuk <strong>"{search_query}"</strong> tidak menghasilkan kecocokan pada daftar rekomendasi aktif. Silakan sesuaikan kata kunci atau atur ulang preferensi kriteria.', f'Searching for <strong>"{search_query}"</strong> yielded no matches in the active recommendation list. Try another keyword or reset your search.')}
                     </div>
                 </div>
             """, unsafe_allow_html=True)
-            if st.button("← Reset Pencarian", key="btn_clear_search", type="secondary"):
-                st.session_state["search_phone_input"] = ""
-                st.rerun()
+            st.button(
+                tr("← Reset Pencarian", "← Reset Search"),
+                key="btn_clear_search",
+                type="secondary",
+                on_click=_clear_results_search,
+            )
         else:
             def render_phone_card(row, idx):
                 rank_num = int(row.get("ranking", idx + 1))
@@ -2946,13 +3168,13 @@ with st.container(key=view_key):
                     price_str = format_rupiah(row["price_idr"])
 
                     # Highlight
-                    highlight = "Konfigurasi spesifikasi seimbang untuk kebutuhan komputasi harian"
+                    highlight = tr("Konfigurasi spesifikasi seimbang untuk kebutuhan komputasi harian", "Balanced specifications for reliable everyday computing")
                     if row.get("charging_watt", 0) >= 67:
-                        highlight = "Dukungan teknologi pengisian daya baterai berkecepatan tinggi"
+                        highlight = tr("Dukungan teknologi pengisian daya baterai berkecepatan tinggi", "Supports ultra-fast battery charging technology")
                     elif row.get("rear_camera_main_mp", 0) >= 64:
-                        highlight = "Resolusi sensor kamera tinggi untuk kebutuhan fotografi detail"
+                        highlight = tr("Resolusi sensor kamera tinggi untuk kebutuhan fotografi detail", "High-resolution camera sensor for detailed photography")
                     elif row.get("clock_speed_ghz", 0) >= 3.0:
-                        highlight = "Frekuensi prosesor tinggi untuk pemrosesan komputasi intensif"
+                        highlight = tr("Frekuensi prosesor tinggi untuk pemrosesan komputasi intensif", "High CPU clock speed for intensive computing workloads")
 
                     brand_str = str(row.get("smartphone_brand", "")).title()
                     brand_raw = str(row.get("smartphone_brand", ""))
@@ -3035,23 +3257,31 @@ with st.container(key=view_key):
         target_model = st.session_state.selected_phone
         results_df = st.session_state.topsis_data
 
-        if results_df is None or target_model is None or target_model not in results_df["model"].values:
+        if results_df is None or len(results_df) == 0:
             results_df = calculate_topsis(DF_SMARTPHONES, WEIGHTS_DICT)
             st.session_state.topsis_data = results_df
-            if target_model not in results_df["model"].values:
-                target_model = results_df.iloc[0]["model"]
 
-        item = results_df[results_df["model"] == target_model].iloc[0]
+        if target_model is None:
+            target_model = results_df.iloc[0]["model"]
+
+        if target_model in results_df["model"].values:
+            lookup_df = results_df
+        else:
+            lookup_df = calculate_topsis(DF_SMARTPHONES, WEIGHTS_DICT)
+            if target_model not in lookup_df["model"].values:
+                target_model = lookup_df.iloc[0]["model"]
+
+        item = lookup_df[lookup_df["model"] == target_model].iloc[0]
 
         det_pair = [(item["model"], item.get("smartphone_brand", ""))]
         if (str(item["model"]), str(item.get("smartphone_brand", ""))) not in _IMG_MEMORY_CACHE:
             global_load_box.markdown(
                 render_loading_overlay_html(
-                    title="Memuat Detail Perangkat",
+                    title=tr("Memuat Detail Perangkat", "Loading Device Details"),
                     steps=(
-                        "Mengambil spesifikasi teknis lengkap...",
-                        "Memuat gambar perangkat...",
-                        "Menyiapkan analisis performa TOPSIS...",
+                        tr("Mengambil spesifikasi teknis lengkap...", "Fetching full technical specifications..."),
+                        tr("Memuat gambar perangkat...", "Loading device image..."),
+                        tr("Menyiapkan analisis performa TOPSIS...", "Preparing TOPSIS performance analysis..."),
                     ),
                 ),
                 unsafe_allow_html=True,
@@ -3098,20 +3328,20 @@ with st.container(key=view_key):
 
         # Main Hero Showcase (Unified Google Store Showcase Card)
         has_5g_support = item.get("has_5g", False)
-        badge_network = "Konektivitas 5G" if has_5g_support else "Konektivitas 4G LTE"
+        badge_network = tr("Konektivitas 5G", "5G Connectivity") if has_5g_support else tr("Konektivitas 4G LTE", "4G LTE Connectivity")
         detail_brand_raw = str(item.get("smartphone_brand", ""))
         detail_fb_url = BRAND_PHONE_IMAGES.get(detail_brand_raw.strip().lower(), DEFAULT_PHONE_IMAGE)
         detail_img_url = get_phone_image_url(item['model'], detail_brand_raw)
         match_pct_detail = max(0.0, min(100.0, float(score_val) * 100.0))
 
         # Highlight text
-        detail_highlight = "Konfigurasi spesifikasi seimbang untuk kebutuhan komputasi harian"
+        detail_highlight = tr("Konfigurasi spesifikasi seimbang untuk kebutuhan komputasi harian", "Balanced specifications for reliable everyday computing")
         if item.get("charging_watt", 0) >= 67:
-            detail_highlight = "Dukungan pengisian daya ultra cepat dengan efisiensi manajemen daya baterai optimal"
+            detail_highlight = tr("Dukungan pengisian daya ultra cepat dengan efisiensi manajemen daya baterai optimal", "Ultra-fast charging support with optimal battery power management")
         elif item.get("rear_camera_main_mp", 0) >= 64:
-            detail_highlight = "Sensor kamera resolusi tinggi untuk fotografi dengan ketajaman detail optimal"
+            detail_highlight = tr("Sensor kamera resolusi tinggi untuk fotografi dengan ketajaman detail optimal", "High-resolution camera sensor for sharp, detailed photography")
         elif item.get("clock_speed_ghz", 0) >= 3.0:
-            detail_highlight = "Frekuensi komputasi CPU tinggi untuk kinerja pemrosesan komputasi intensif"
+            detail_highlight = tr("Frekuensi komputasi CPU tinggi untuk kinerja pemrosesan komputasi intensif", "High CPU clock speed for intensive computing workloads")
 
         st.markdown(f"""
 <div class="gm-card" style="padding: 1.8rem; margin-bottom: 1.1rem; border-radius: 16px; border: 1px solid #DADCE0; box-shadow: 0 2px 10px rgba(60,64,67,0.06);">
@@ -3124,17 +3354,17 @@ with st.container(key=view_key):
 <span class="gm-chip chip-accent" style="font-size: 0.72rem; padding: 0.18rem 0.55rem;">{tier_desc}</span>
 </div>
 <div style="width: 100%; height: 260px; display: flex; align-items: center; justify-content: center; margin-top: 0.6rem;">
-<img src="{detail_img_url}" alt="{item['model']}" loading="lazy" style="max-width: 90%; max-height: 250px; object-fit: contain; filter: drop-shadow(0 14px 22px rgba(0,0,0,0.16));" onerror="this.onerror=null; this.src='{detail_fb_url}';" />
+<img src="{detail_img_url}" alt="{item['model']}" loading="lazy" style="max-width: 90%; max-height: 250px; object-fit: contain; filter: drop-shadow(0 14px 22px rgba(0,0,0,0.16));" />
 </div>
 <div style="width: 65%; height: 8px; background: radial-gradient(ellipse at center, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0) 75%); margin-top: -4px; border-radius: 50%;"></div>
 <div style="font-size: 0.74rem; color: #5F6368; font-weight: 500; margin-top: 0.7rem;">
-Produk Resmi • {brand_title}
+{tr("Produk Resmi", "Official Product")} • {brand_title}
 </div>
 </div>
 <div style="flex: 1; min-width: 300px;">
 <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.4rem;">
-<span class="gm-chip chip-accent" style="font-size: 0.82rem; font-weight: 600; padding: 0.25rem 0.65rem;">Peringkat #{rank_num}</span>
-<span class="gm-chip chip-success" style="font-size: 0.82rem; font-weight: 600; padding: 0.25rem 0.65rem;">Kesesuaian {match_pct_detail:.2f}%</span>
+<span class="gm-chip chip-accent" style="font-size: 0.82rem; font-weight: 600; padding: 0.25rem 0.65rem;">{tr(f"Peringkat #{rank_num}", f"Rank #{rank_num}")}</span>
+<span class="gm-chip chip-success" style="font-size: 0.82rem; font-weight: 600; padding: 0.25rem 0.65rem;">{tr(f"Kesesuaian {match_pct_detail:.2f}%", f"Match {match_pct_detail:.2f}%")}</span>
 </div>
 <div style="font-size: 0.78rem; font-weight: 600; color: #5F6368; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.2rem;">
 {brand_title}
@@ -3146,7 +3376,7 @@ Produk Resmi • {brand_title}
 {detail_highlight}
 </div>
 <div style="display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 1.1rem; padding-bottom: 0.9rem; border-bottom: 1px solid #E8EAED;">
-<span style="font-size: 0.8rem; color: #5F6368; font-weight: 500;">Harga Estimasi:</span>
+<span style="font-size: 0.8rem; color: #5F6368; font-weight: 500;">{tr("Harga Estimasi:", "Estimated Price:")}</span>
 <span style="font-size: 1.75rem; font-weight: 700; color: #1A73E8; letter-spacing: -0.02em;">{price_fmt}</span>
 </div>
 <div style="font-size: 0.78rem; font-weight: 600; color: #202124; margin-bottom: 0.4rem; text-transform: uppercase; letter-spacing: 0.04em;">
